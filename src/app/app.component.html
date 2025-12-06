@@ -1,0 +1,39 @@
+<div class="wrapper">
+  <h1>World’s Largest Vehicles</h1>
+
+  <div class="buttons">
+    <button (click)="select('car')">Largest Car</button>
+    <button (click)="select('plane')">Largest Plane</button>
+    <button (click)="select('ship')">Largest Ship</button>
+  </div>
+
+  @switch (selected) {
+    @case ('car') {
+      <div class="card">
+        <h2>{{ car.name | uppercase }}</h2>
+        <p>Weight: {{ car.weight }} kg</p>
+        <p>Length: {{ car.length }} m</p>
+      </div>
+    }
+
+    @case ('plane') {
+      <div class="card">
+        <h2>{{ plane.name | uppercase }}</h2>
+        <p>Weight: {{ plane.weight }} kg</p>
+        <p>Length: {{ plane.length }} m</p>
+      </div>
+    }
+
+    @case ('ship') {
+      <div class="card">
+        <h2>{{ ship.name | uppercase }}</h2>
+        <p>Weight: {{ ship.weight }} tons</p>
+        <p>Length: {{ ship.length }} m</p>
+      </div>
+    }
+
+    @default {
+      <p class="hint">Click a button to display information.</p>
+    }
+  }
+</div>
